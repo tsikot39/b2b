@@ -1,0 +1,50 @@
+# Namespace for B2B Marketplace
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: b2b-marketplace
+  labels:
+    name: b2b-marketplace
+    environment: production
+---
+# ConfigMap for application configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: b2b-config
+  namespace: b2b-marketplace
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  DATABASE_URL: "jdbc:postgresql://postgres-service:5432/b2b_marketplace"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  MONGODB_URI: "mongodb://mongodb-service:27017/b2b_catalog"
+  RABBITMQ_HOST: "rabbitmq-service"
+  RABBITMQ_PORT: "5672"
+  ELASTICSEARCH_URI: "http://elasticsearch-service:9200"
+  FRONTEND_URL: "https://b2bmarketplace.com"
+  AWS_REGION: "us-east-1"
+---
+# Secret for sensitive configuration
+apiVersion: v1
+kind: Secret
+metadata:
+  name: b2b-secrets
+  namespace: b2b-marketplace
+type: Opaque
+stringData:
+  DB_USERNAME: "b2b_user"
+  DB_PASSWORD: "your_secure_db_password"
+  JWT_SECRET: "your_jwt_secret_key_here_make_it_very_long"
+  REDIS_PASSWORD: "your_redis_password"
+  RABBITMQ_USERNAME: "admin"
+  RABBITMQ_PASSWORD: "your_rabbitmq_password"
+  ELASTICSEARCH_USERNAME: ""
+  ELASTICSEARCH_PASSWORD: ""
+  MAIL_USERNAME: "your_mail_username"
+  MAIL_PASSWORD: "your_mail_password"
+  AWS_ACCESS_KEY: "your_aws_access_key"
+  AWS_SECRET_KEY: "your_aws_secret_key"
+  AWS_S3_BUCKET: "b2b-marketplace-files"
+  STRIPE_PUBLIC_KEY: "your_stripe_public_key"
+  STRIPE_SECRET_KEY: "your_stripe_secret_key"

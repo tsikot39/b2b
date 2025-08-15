@@ -1,0 +1,39 @@
+# Development Environment Configuration
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/b2b_marketplace_dev}
+    username: ${DATABASE_USERNAME:b2b_user}
+    password: ${DATABASE_PASSWORD:your_secure_password_here}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      password: ${REDIS_PASSWORD:}
+    mongodb:
+      uri: mongodb://localhost:27017/b2b_catalog_dev
+  rabbitmq:
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:your_rabbitmq_password_here}
+
+# Development specific logging
+logging:
+  level:
+    com.b2b.marketplace: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:3000
+      - http://127.0.0.1:5173
